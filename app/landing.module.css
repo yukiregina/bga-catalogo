@@ -103,6 +103,15 @@
   border: none; cursor: pointer;
 }
 .btnWaLarge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,211,102,0.45); background: #1FAD52; }
+.btnPrimaryLarge {
+  background: var(--bolt); color: var(--ocean); padding: 18px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 700; font-size: 16px;
+  display: inline-flex; align-items: center; gap: 12px;
+  box-shadow: 0 6px 18px rgba(19,30,41,0.18); transition: all 0.2s;
+  border: none; cursor: pointer;
+}
+.btnPrimaryLarge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,30,41,0.25); background: var(--bolt-600); }
+.btnPrimaryLarge:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
 .btnSecondaryLink {
   color: var(--ocean); text-decoration: none; font-weight: 600; font-size: 14px;
   border-bottom: 2px solid var(--gray-300); padding-bottom: 2px; transition: border-color 0.2s;
@@ -424,6 +433,7 @@
   .navLinks a:last-child { border-bottom: none; }
   .navLinks a::after { display: none; }
   .hero h1 { font-size: 36px; }
+  .btnPrimaryLarge { width: 100%; justify-content: center; }
   .sectionTitle { font-size: 28px; }
   .hero { padding: 60px 0 50px; }
   .landing section { padding: 60px 0; }
@@ -434,6 +444,7 @@
     scroll-behavior: auto;
   }
   .btnWaLarge:hover,
+  .btnPrimaryLarge:hover,
   .formSubmit:hover,
   .sectorTile:hover,
   .testimonial:hover,
