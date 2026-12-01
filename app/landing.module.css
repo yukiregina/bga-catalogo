@@ -103,6 +103,28 @@
   border: none; cursor: pointer;
 }
 .btnWaLarge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,211,102,0.45); background: #1FAD52; }
+.btnPrimaryLarge {
+  background: var(--bolt); color: var(--ocean); padding: 18px 32px; border-radius: 8px;
+  text-decoration: none; font-weight: 700; font-size: 16px;
+  display: inline-flex; align-items: center; gap: 12px;
+  box-shadow: 0 6px 18px rgba(19,30,41,0.18); transition: all 0.2s;
+  border: none; cursor: pointer;
+}
+.btnPrimaryLarge:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,30,41,0.25); background: var(--bolt-600); }
+.btnPrimaryLarge:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
+/* Secundario: mismo tamaño que .btnPrimaryLarge, pero sólo contorno (verde
+   WhatsApp, 2px). El padding resta el borde para que la altura coincida con el
+   primario (sin borde). */
+.btnWhatsappLarge {
+  background: transparent; color: var(--ocean); padding: 16px 30px; border-radius: 8px;
+  text-decoration: none; font-weight: 700; font-size: 16px;
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 2px solid var(--wa); transition: all 0.2s;
+  box-shadow: 0 6px 18px rgba(37,211,102,0.25);
+  cursor: pointer;
+}
+.btnWhatsappLarge:hover { transform: translateY(-2px); border-color: #1FAD52; box-shadow: 0 10px 24px rgba(37,211,102,0.4); }
+.btnWhatsappLarge:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
 .btnSecondaryLink {
   color: var(--ocean); text-decoration: none; font-weight: 600; font-size: 14px;
   border-bottom: 2px solid var(--gray-300); padding-bottom: 2px; transition: border-color 0.2s;
@@ -404,7 +426,14 @@
 @media (max-width: 900px) {
   .waFloat { display: flex; }
   .hero { background-image: url('/images/bga-fabrica-paraguay-bandejas-portacables-tableros-mobile.webp'); }
-  .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.85) 100%); }
+  .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.94) calc(100% - 300px), rgba(255,255,255,0) calc(100% - 120px)); }
+  /* "Mercosur cobertura regional" cae donde el velo ya se desvaneció: va sobre
+     la foto. Chip blanco, igual que los .normBadge, para que se lea. */
+  .trustItem {
+    background: var(--white); border: 1px solid var(--gray-300);
+    padding: 8px 14px; border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
   .heroGrid, .ctaGrid { grid-template-columns: 1fr; gap: 40px; }
   .featuresGrid, .testimonialsGrid, .faqList, .productsGrid { grid-template-columns: 1fr; }
   .sectorsGrid { grid-template-columns: repeat(2, 1fr); }
@@ -424,8 +453,9 @@
   .navLinks a:last-child { border-bottom: none; }
   .navLinks a::after { display: none; }
   .hero h1 { font-size: 36px; }
+  .btnPrimaryLarge, .btnWhatsappLarge { width: 100%; justify-content: center; }
   .sectionTitle { font-size: 28px; }
-  .hero { padding: 60px 0 50px; }
+  .hero { padding: 60px 0 220px; background-position: center bottom; }
   .landing section { padding: 60px 0; }
 }
 
@@ -434,6 +464,8 @@
     scroll-behavior: auto;
   }
   .btnWaLarge:hover,
+  .btnPrimaryLarge:hover,
+  .btnWhatsappLarge:hover,
   .formSubmit:hover,
   .sectorTile:hover,
   .testimonial:hover,

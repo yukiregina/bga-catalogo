@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import config from '@/client.config.js'
 import { getAttribution } from '@/lib/attribution'
+import { track } from '@/lib/analytics'
 import ProductFinder from './ProductFinder'
 import WhatsappIcon from './WhatsappIcon'
 import styles from '@/app/landing.module.css'
@@ -101,15 +102,22 @@ export default function LandingPage({ categories = [] }) {
                   <span>Fabricado en Paraguay</span>
                 </div>
                 <h1>Bandejas portacables y tableros eléctricos. <span className={styles.accent}>Con norma internacional.</span></h1>
-                <p className={styles.heroSub}>Soluciones integrales para canalización eléctrica industrial. Fabricamos en Paraguay, atendemos al Mercosur. Especificación técnica clara y entrega que respeta plazos de obra.</p>
+                <p className={styles.heroSub}>Catálogo en línea con más de 160 productos, cada uno con medidas, acabados y código. La lista de cotización llega por WhatsApp a nuestro equipo de ventas.</p>
                 <div className={styles.heroCtas}>
-                  <a href="#contacto" className={styles.btnWaLarge}>
-                    <WhatsappIcon size={20} />
-                    <span>Solicitar cotización por WhatsApp</span>
+                  <Link href="/catalogo/" className={styles.btnPrimaryLarge}>Cotizar desde el catálogo</Link>
+                  {/* Link plano al WhatsApp: no registra lead (sin formulario, sin persist-first). */}
+                  <a
+                    href={waLink(`Hola ${config.brand.name}, quisiera información sobre productos y precios.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.btnWhatsappLarge}
+                    onClick={() => track('click_whatsapp', { origen: 'hero' })}
+                  >
+                    <WhatsappIcon size={18} className="text-wa" />
+                    <span>Hablar por WhatsApp</span>
                   </a>
-                  <a href="#productos" className={styles.btnSecondaryLink}>Ver productos</a>
                 </div>
-                <p className={styles.heroDirect}>¿Tenés apuro? Escribínos directo: <a href={waLink(`Hola! Vi la web de ${config.brand.name} y quiero cotizar bandejas portacables.`)} target="_blank" rel="noopener noreferrer">{config.contact.phone}</a></p>
+                <p className={styles.heroDirect}>¿Ya tenés tu lista? <a href="#contacto">Enviala por WhatsApp</a></p>
                 <div className={styles.heroTrust}>
                   <div className={styles.trustItem}>
                     <b style={{ display: 'inline' }}>Mercosur</b> <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--gray-500)' }}>cobertura regional</span>
