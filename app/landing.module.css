@@ -427,6 +427,13 @@
   .waFloat { display: flex; }
   .hero { background-image: url('/images/bga-fabrica-paraguay-bandejas-portacables-tableros-mobile.webp'); }
   .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.94) calc(100% - 300px), rgba(255,255,255,0) calc(100% - 120px)); }
+  /* "Mercosur cobertura regional" cae donde el velo ya se desvaneció: va sobre
+     la foto. Chip blanco, igual que los .normBadge, para que se lea. */
+  .trustItem {
+    background: var(--white); border: 1px solid var(--gray-300);
+    padding: 8px 14px; border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
   .heroGrid, .ctaGrid { grid-template-columns: 1fr; gap: 40px; }
   .featuresGrid, .testimonialsGrid, .faqList, .productsGrid { grid-template-columns: 1fr; }
   .sectorsGrid { grid-template-columns: repeat(2, 1fr); }
