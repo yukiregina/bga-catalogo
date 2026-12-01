@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import config from '@/client.config.js'
 import { getAttribution } from '@/lib/attribution'
+import { track } from '@/lib/analytics'
 import ProductFinder from './ProductFinder'
 import WhatsappIcon from './WhatsappIcon'
 import styles from '@/app/landing.module.css'
@@ -104,6 +105,17 @@ export default function LandingPage({ categories = [] }) {
                 <p className={styles.heroSub}>Catálogo en línea con más de 160 productos, cada uno con medidas, acabados y código. La lista de cotización llega por WhatsApp a nuestro equipo de ventas.</p>
                 <div className={styles.heroCtas}>
                   <Link href="/catalogo/" className={styles.btnPrimaryLarge}>Cotizar desde el catálogo</Link>
+                  {/* Link plano al WhatsApp: no registra lead (sin formulario, sin persist-first). */}
+                  <a
+                    href={waLink(`Hola ${config.brand.name}, quisiera información sobre productos y precios.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.btnWhatsappLarge}
+                    onClick={() => track('click_whatsapp', { origen: 'hero' })}
+                  >
+                    <WhatsappIcon size={18} className="text-wa" />
+                    <span>Hablar por WhatsApp</span>
+                  </a>
                 </div>
                 <p className={styles.heroDirect}>¿Ya tenés tu lista? <a href="#contacto">Enviala por WhatsApp</a></p>
                 <div className={styles.heroTrust}>
