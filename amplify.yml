@@ -2,7 +2,7 @@
 #
 # Sin este archivo, Amplify autodetecta "Next.js" por el package.json y genera
 # una spec que apunta a `.next` con el runtime SSR (plataforma "Web Compute").
-# Este proyecto usa `output: 'export'` (next.config.mjs) y escribe en `out/`.
+# Este proyecto usa `output: 'export'` (next.config.js) y escribe en `out/`.
 # El resultado de dejarlo autodetectar es o un deploy roto, o —peor— un
 # servidor corriendo 24/7 en la cuenta AWS del cliente, que es exactamente lo
 # que la regla 3 del CLAUDE.md existe para impedir.
@@ -31,7 +31,7 @@ frontend:
 
 customHeaders:
   # Cabeceras de seguridad. Con export estático no se pueden declarar en
-  # next.config.mjs (no hay servidor que las emita), así que van acá.
+  # next.config.js (no hay servidor que las emita), así que van acá.
   #
   # No entra CSP: el sitio carga gtag desde googletagmanager.com y una CSP mal
   # calibrada mata la medición sin avisar — el mismo fallo silencioso que ya

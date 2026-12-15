@@ -18,7 +18,20 @@ espanhol. Arquitetura multi-tenant: catálogo novo = copiar projeto + trocar
 
 ---
 
-## 0. Estado em 2026-09-26 — ler primeiro
+## 0. Estado em 2026-12-15
+
+- O catálogo está **no ar em `bga.com.py`** (Amplify builda de `main`: merge =
+  publicação). Isto supera a primeira frase da seção 0 de 26/09 abaixo, que
+  descreve o domínio ainda na LP antiga.
+- `bandejas-tipo-rejilla` **relançada em modo `catalog`** com o selo
+  "Nueva línea" (home e /catalogo; clique medido em `click_linea_nueva`, com
+  `origen: home|catalogo`). O selo é temporário; as meta descriptions dos
+  produtos não citam "Nueva línea".
+- Os cards mostram `getDisplayCode()` (`lib/product-helpers.js`), não o slug da
+  URL; o índice de busca leva o mesmo valor em `code` (regra duplicada em
+  `scripts/build-search-index.mjs`).
+
+## 0b. Estado em 2026-09-26
 
 **O que está no ar em `www.bga.com.py`:** ainda a landing antiga (repo
 `bga-site`, app Amplify de Ohio), `last-modified: 25 Aug 2026`. **O catálogo
@@ -73,8 +86,10 @@ contradisser qualquer uma, aponte o conflito antes de implementar.
    WhatsApp. O `wa.me` abre o WhatsApp do visitante — se ele não apertar enviar,
    o pedido não existe em lugar nenhum. Gravar primeiro é o que transforma o
    artefato em prova.
-2. **Todo nível tem caminho até a cotação.** Grade, página de família e ficha
-   técnica: todas têm "Agregar a cotización". Produto sem botão de cotação é o
+2. **Todo nível tem caminho até a cotação.** Os cards da grade e da página de
+   família levam à ficha; o "Agregar a cotización" mora onde a configuração
+   existe (a ficha) — decidido em `e4e158d`, porque adicionar da grade seria
+   cotar sem escolher acabamento/medida. Produto sem caminho até o botão é o
    erro nº 1 da régua de teardown da própria Faro.
 3. **Se roda 24/7, não entra.** Sem WordPress, CMS, painel de administração,
    banco de dados, n8n, WhatsApp Cloud API, bot, checkout. A Faro vende trabalho
@@ -97,8 +112,9 @@ contradisser qualquer uma, aponte o conflito antes de implementar.
 tabela de material e 4 FAQ com Schema JSON-LD. As outras usam fallback.
 
 > **Medido em 26/09:** as cinco famílias estão com `displayMode: "catalog"` e
-> geram páginas; a sexta, `bandejas-tipo-rejilla`, está em `"contact"` (badge
-> Próximamente). Se a decisão acima mudou, o registro não está aqui — conferir
+> geram páginas; a sexta, `bandejas-tipo-rejilla`, estava em `"contact"` (badge
+> Próximamente) — **superado em 15/12:** foi relançada em `"catalog"` com o
+> selo "Nueva línea" (ver seção 0). Se a decisão acima mudou, o registro não está aqui — conferir
 > com a Yuki antes de tratar a frase acima como vigente.
 
 ---
@@ -146,7 +162,7 @@ Dentro de Bandejas (os 26 que vão subir):
 > | escaleras | catalog | 29 | 5 | 29 |
 > | tableros (Cajas) | catalog | 35 | 2 | 35 |
 > | gabinetes | catalog | 16 | 3 | 16 |
-> | bandejas-tipo-rejilla | contact | 6 | 0 | 6 |
+> | bandejas-tipo-rejilla | contact *(15/12: agora catalog)* | 6 | 0 | 6 |
 >
 > Os 6 sem imagem são tapas sem render: `tapa-curva-horizontal-recta-90 ·
 > tapa-curva-vertical-externa-45 · tapa-curva-vertical-interna-45 ·

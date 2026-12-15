@@ -2,7 +2,8 @@
 // (ver package.json) — o arquivo de saída é gerado, não versionado (.gitignore).
 //
 // Índice enxuto: uma entrada por ficha de produto (type === 'producto') nas
-// famílias com displayMode 'catalog' — hoje só Bandejas, 36 entradas. As
+// famílias com displayMode 'catalog' (ausência do campo = 'catalog', como em
+// lib/product-helpers.js e build-sitemap.mjs). As
 // subfamílias (5 em Bandejas) não têm ficha própria e ficam de fora.
 //
 // lib/search.js lê este arquivo e nunca importa catalog.json diretamente —
@@ -103,7 +104,7 @@ function displayCode(p) {
 }
 
 const catalogCategoryIds = new Set(
-  catalog.categories.filter(c => c.displayMode === 'catalog').map(c => c.id)
+  catalog.categories.filter(c => (c.displayMode ?? 'catalog') === 'catalog').map(c => c.id)
 )
 
 const categoryNameById = Object.fromEntries(
