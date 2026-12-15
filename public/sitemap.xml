@@ -975,4 +975,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/bandeja-portacable-de-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/union-simple-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/kit-de-uniones-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/mano-francesa-triangular-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/soporte-travesano-omega-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bga.com.py/catalogo/bandejas-tipo-rejilla/soporte-acople-vertical-alambre/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
