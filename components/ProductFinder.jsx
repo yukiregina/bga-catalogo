@@ -82,7 +82,7 @@ export default function ProductFinder({ categories = [] }) {
                 // Guiado pela presença do badge, não por um id de categoria fixo —
                 // assim uma linha nova com selo no futuro já sai medida sem
                 // precisar tocar neste componente de novo.
-                if (cat.badge) track('click_linea_nueva', { familia: cat.id, badge: cat.badge })
+                if (cat.badge) track('click_linea_nueva', { familia: cat.id, badge: cat.badge, origen: 'home' })
               }}
             >
               <div className={styles.productImage}>

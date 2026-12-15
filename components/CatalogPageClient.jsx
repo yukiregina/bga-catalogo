@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { searchProducts } from '@/lib/search'
+import { track } from '@/lib/analytics'
 
 // `categories` vem de app/catalogo/page.jsx (Server Component), já com
 // `productCount` resolvido. Mesmo motivo do ProductFinder: sendo client, um
@@ -84,6 +85,10 @@ export default function CatalogPageClient({ categories = [] }) {
           return (
             <div
               key={cat.id}
+              // Clique em qualquer parte do card (imagem, título, rodapé) conta.
+              onClick={() => {
+                if (cat.badge) track('click_linea_nueva', { familia: cat.id, badge: cat.badge, origen: 'catalogo' })
+              }}
               className="bg-white border border-black/8 rounded-card overflow-hidden hover:shadow-md transition group flex flex-col"
             >
               {/* Imagen */}

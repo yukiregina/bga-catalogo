@@ -7,7 +7,7 @@ import { getCategoryCards } from '@/lib/products'
 
 export const metadata = {
   title: config.catalog.title,
-  description: 'Línea completa para canalización eléctrica industrial y tableros: bandejas portacables, perfilados, escaleras, cajas y gabinetes. Fabricados en Paraguay.',
+  description: 'Línea completa para canalización eléctrica industrial y tableros: bandejas portacables, bandejas tipo rejilla, perfilados, escaleras, cajas y gabinetes. Fabricados en Paraguay.',
   alternates: { canonical: '/catalogo/' },
 }
 

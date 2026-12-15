@@ -366,10 +366,10 @@
       "id": "bandejas-tipo-rejilla",
       "name": "Bandejas Portacables Tipo Rejilla",
       "navLabel": "Rejilla",
-      "displayMode": "contact",
+      "displayMode": "catalog",
       "description": "Bandejas portacables tipo rejilla, en malla de alambre soldado: livianas y ventiladas, para data centers, telecomunicaciones y tendidos que cambian seguido.",
       "image": "/images/bandeja-portacable-alambre-bga-malla-soldada-paraguay.webp",
-      "badge": "Próximamente"
+      "badge": "Nueva línea"
     }
   ],
   "products": [
@@ -14042,7 +14042,7 @@
       "keywords": "kit de uniones bandeja tipo rejilla, kit de uniones bandeja de alambre, empalme bandeja tipo malla, tornillería bandeja portacable",
       "meta": {
         "title": "Kit de Uniones para Bandeja Tipo Rejilla | BGA",
-        "description": "Kit de unión para bandeja de alambre: 2 conjuntos con tornillería M6. En PZ, GF, AISI 304 y AISI 316. Nueva línea BGA Paraguay."
+        "description": "Kit de unión para bandeja de alambre: 2 conjuntos con tornillería M6. En PZ, GF, AISI 304 y AISI 316. BGA Paraguay."
       },
       "sku": "KITX7062B",
       "unidadVenta": "Kit",
