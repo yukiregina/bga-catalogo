@@ -58,7 +58,7 @@ export default function CatalogPageClient({ categories = [] }) {
                       <span className="text-[10px] text-text-muted">sin imagen</span>
                     </div>
                   )}
-                  <div className="font-mono text-[10px] text-text-sku mb-0.5">{product.id}</div>
+                  {product.code && <div className="font-mono text-[10px] text-text-sku mb-0.5">{product.code}</div>}
                   <div className="text-sm font-semibold text-brand-primary leading-tight mb-1 flex-1">
                     {product.name}
                   </div>

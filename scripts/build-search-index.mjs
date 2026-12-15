@@ -91,6 +91,17 @@ function buildHaystack(product) {
   return tokens.join(' ')
 }
 
+// Código mostrado no card — MESMA regra de getDisplayCode() em
+// lib/product-helpers.js (duplicada de propósito: este script é Node puro,
+// como o normalize() acima). Mudou uma, muda a outra.
+function displayCode(p) {
+  if (p.sku) return p.sku
+  const skus = (p.variants ?? []).map(v => v.sku ?? v.code).filter(Boolean)
+  if (skus.length > 0) return skus.length > 1 ? `${skus[0]} +${skus.length - 1}` : skus[0]
+  if (p.id && !p.id.includes('-')) return p.id
+  return null
+}
+
 const catalogCategoryIds = new Set(
   catalog.categories.filter(c => c.displayMode === 'catalog').map(c => c.id)
 )
@@ -104,6 +115,7 @@ const index = catalog.products
   .map(p => ({
     id: p.id,
     name: p.name,
+    code: displayCode(p),
     categoryId: p.categoryId,
     categoryName: categoryNameById[p.categoryId] ?? '',
     image: p.images?.primary ?? null,
