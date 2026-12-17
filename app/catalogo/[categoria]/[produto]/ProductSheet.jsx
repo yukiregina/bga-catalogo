@@ -151,7 +151,11 @@ export default function ProductSheet({ product, category, globalSpecs, thickness
   // Base do SKU: variante escolhida > SKU único da página > id da página.
   // Com variantes disponíveis e nenhuma escolhida, o pedido sai sem punir
   // quem não sabe — o vendedor confirma o modelo/tipo depois.
-  const baseSku = selectedVariant?.sku ?? product.sku ?? product.id
+  // Último recurso, com variante ainda por escolher e sem SKU de página: o NOME
+  // do produto — nunca o slug da URL ("bandeja-portacable-de-alambre"), que o
+  // vendedor leria como se fosse um código. Ids sem "-" (ST2201…) são códigos.
+  const baseSku = selectedVariant?.sku ?? product.sku
+    ?? (product.id.includes('-') ? product.name : product.id)
   const axesForSku = Object.fromEntries(
     axesToShow.map(ax => [ax.id, selectedAxes[ax.id]])
   )

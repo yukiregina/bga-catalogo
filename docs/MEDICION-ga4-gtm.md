@@ -33,10 +33,10 @@ container GTM não carregar (bloqueador de anúncio, preview do Amplify sem
 | `ver_producto` | `ProductSheet.jsx`, no mount da ficha | `sku`, `producto`, `familia` |
 | `agregar_cotizacion` | `ProductSheet.jsx`, ao confirmar quantidade/config | `sku`, `sku_compuesto`, `producto`, `familia`, `cantidad`, `origen` (hoje sempre `"ficha"` — ver nota abaixo) |
 | `cotizacion_enviada` | `app/cotacao/page.jsx`, em `handleSend`, antes do `wa.me` abrir | `items`, `unidades`, `rubro` |
-| `click_whatsapp` | `ProductSheet.jsx` (consulta direta) e `app/cotacao/page.jsx` (lista vazia) | `sku`, `producto`, `familia`, `origen` — ou só `origen: 'cotizacion_vacia'` no segundo caso |
+| `click_whatsapp` | `ProductSheet.jsx` (consulta direta) e `app/cotacao/page.jsx` (lista vazia) | `sku`, `producto`, `familia`, `origen` — ou só `origen: 'cotizacion_vacia'` no segundo caso. Na home (`components/LandingPage.jsx`): só `origen: 'hero'` (botão do topo) ou `'flotante'` (botão fixo) |
 | `buscar_catalogo` **novo** | `components/ProductFinder.jsx`, 800ms depois da última tecla, busca ≥ 3 caracteres, uma vez por termo distinto | `termino` (minúsculo), `resultados` (contagem real via `lib/search.js`) |
 | `iniciar_cotizacion` **novo** | `app/cotacao/page.jsx`, na primeira interação com qualquer campo do formulário, uma vez por carregamento de página | `items`, `unidades` |
-| `click_linea_nueva` **novo** | `components/ProductFinder.jsx`, no clique do card de categoria com `badge` definido | `familia` (id da categoria), `badge` (texto do selo) |
+| `click_linea_nueva` **novo** | `components/ProductFinder.jsx` e `components/CatalogPageClient.jsx`, no clique do card de categoria com `badge` definido | `familia` (id da categoria), `badge` (texto do selo), `origen` (`home` = ProductFinder, `catalogo` = `/catalogo` via `CatalogPageClient.jsx`) |
 
 > **Nota sobre `origen` em `agregar_cotizacion`:** a spec original (seção 6 do
 > handoff) previa `origen: grilla|ficha` — um quick-add na grade do catálogo e
