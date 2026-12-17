@@ -438,6 +438,7 @@ export default function LandingPage({ categories = [] }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
+        onClick={() => track('click_whatsapp', { origen: 'flotante' })}
       >
         <WhatsappIcon size={32} />
       </a>
