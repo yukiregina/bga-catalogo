@@ -120,7 +120,7 @@ export default function LandingPage({ categories = [] }) {
                 <p className={styles.heroDirect}>¿Ya tenés tu lista? <a href="#contacto">Enviala por WhatsApp</a></p>
                 <div className={styles.heroTrust}>
                   <div className={styles.trustItem}>
-                    <b style={{ display: 'inline' }}>Mercosur</b> <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--gray-500)' }}>cobertura regional</span>
+                    <b style={{ display: 'inline' }}>Mercosur</b> <span className={styles.trustNote}>cobertura regional</span>
                   </div>
                   <div className={styles.normBadges}>
                     <span className={styles.normBadge}>NBR IEC 61537</span>
