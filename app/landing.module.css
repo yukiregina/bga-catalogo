@@ -141,9 +141,11 @@
   border-top: 1px solid var(--gray-200); flex-wrap: wrap; align-items: center;
 }
 .trustItem { font-size: 14px; color: var(--gray-700); }
+.trustNote { font-size: 12px; font-weight: 400; color: var(--gray-500); }
 .normBadges { display: flex; gap: 10px; flex-wrap: wrap; }
 .normBadge {
-  background: var(--white); border: 1px solid var(--gray-300);
+  background: rgba(255,255,255,0.88); border: 1px solid var(--gray-300);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   padding: 8px 14px; border-radius: 6px; font-size: 12px;
   font-weight: 700; color: var(--ocean); letter-spacing: 0.5px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.04);
@@ -426,14 +428,18 @@
 @media (max-width: 900px) {
   .waFloat { display: flex; }
   .hero { background-image: url('/images/bga-fabrica-paraguay-bandejas-portacables-tableros-mobile.webp'); }
-  .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.94) calc(100% - 300px), rgba(255,255,255,0) calc(100% - 120px)); }
+  .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.94) calc(100% - 345px), rgba(255,255,255,0) calc(100% - 270px)); }
+  @media (min-width: 600px) { .hero::before { background: linear-gradient(to bottom, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.94) calc(100% - 300px), rgba(255,255,255,0) calc(100% - 220px)); } }
   /* "Mercosur cobertura regional" cae donde el velo ya se desvaneció: va sobre
      la foto. Chip blanco, igual que los .normBadge, para que se lea. */
   .trustItem {
-    background: var(--white); border: 1px solid var(--gray-300);
+    color: #3F3F4C; /* ~8:1 sobre el chip, incluso con fondo negro detrás */
+    background: rgba(255,255,255,0.88); border: 1px solid var(--gray-300);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     padding: 8px 14px; border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.04);
   }
+  .trustNote { color: #4A4A58; } /* ~6,6:1 sobre el chip, incluso con fondo negro detrás */
   .heroGrid, .ctaGrid { grid-template-columns: 1fr; gap: 40px; }
   .featuresGrid, .testimonialsGrid, .faqList, .productsGrid { grid-template-columns: 1fr; }
   .sectorsGrid { grid-template-columns: repeat(2, 1fr); }
